@@ -21,3 +21,13 @@ Review the animation at intended playback speed and at native pet size before re
 ## Transitions
 
 For any-to-any transitions at clip boundaries, use one shared neutral render at the entry and exit of every clip. Preserve screen position, scale, facing, eye state, and empty hands. Plan the interior poses around that boundary, rather than cutting from a fully extended gesture to neutral. Test all ordered pairs and same-state loops. A matching boundary cannot prevent interruptions if the client switches before playback reaches the exit. The separate magnifier demo should establish where the prop comes from and put it away before returning to neutral.
+
+## Prop studies
+
+The longer Blender previews are separate from the fixed-length Pet rows. They are animation prototypes, not additional application triggers.
+
+- Working: bring a closed laptop from behind the hip, settle, open it, and let the hands alternate over the keyboard. Frame the typing in three-quarter view; the lid must not obscure both hands.
+- Waiting: turn toward the viewer, raise a hand to one ear, hold long enough to read as listening, then release the pose.
+- Review: bring out a workbook, track the page with the eyes, turn a page, and close it.
+- Blocked: a small beetle appears in the scene. The pet notices, reaches for it and misses. Keep the joke short; keep the prop study out of the standard atlas until transitions and app playback have been checked.
+- Searching: take the magnifier from the hip, use it at eye level, then put it away. This is not a ninth-plus-one system state.
