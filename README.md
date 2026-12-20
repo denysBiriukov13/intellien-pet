@@ -1,20 +1,29 @@
 # Intellien Pet Toolkit
 
-An experimental workflow for making an animated ChatGPT Pet: storyboard the behavior, render the poses in Blender, assemble the sprite sheet, and review the loop at its actual size. This is a community experiment, not an official OpenAI or IntelliArts release or a production-ready character rig.
+An experimental character and animation toolkit for compatible ChatGPT Pets. This is not an official release from OpenAI or IntelliArts and is not a production-ready character rig.
 
-## What you can use today
+## Download Intellien
 
-This repository contains the sprite-sheet builder for **your own artwork** and a nine-state acting guide. The branded Intellien model, textures, render previews, and install kit are not in the public distribution while their redistribution rights are being confirmed. The MIT license covers the original toolkit code and documentation, not any third-party artwork or brands.
+Open [the Intellien v0.2.0 release](https://github.com/denysBiriukov13/intellien-pet/releases/tag/v0.2.0) and download **Intellien-v0.2.0.zip** under **Assets**. GitHub's automatic **Source code** downloads contain this repository, not the branded asset kit.
 
-## Build and install a pet
+- **Install:** unzip, then use the bundled README to install the manifest and WebP on supported macOS clients. The included installer backs up an existing Intellien and does not change other Pets. A separate v2 PNG is included for supported upload flows. Local and account-side Pets do not sync automatically; merging a PR does not change anyone's installed Pet.
+- **Edit:** open the included Blender scene with automatic script execution disabled. The ZIP contains the editable rig and stored actions, authoring scripts for the four newest prop scenes, and exact editable atlas cells. The four prop scenes are script-authored, not four actions baked into the scene.
+- **Review:** the ZIP includes nine state GIFs, a four-scene MP4 and verified checksums. Timing in the previews does not prove runtime transitions in the app.
 
-1. Prepare transparent 192 × 208 PNG frames named `00-00.png`, `00-01.png`, etc. See [the acting guide](MOTION.md) for the required rows and frame counts.
-2. Install Pillow (`python -m pip install Pillow`), then run `python build_atlas.py frames intellien/spritesheet.webp` against an existing output folder.
-3. On macOS desktop, put `pet.json` and `spritesheet.webp` in `~/.codex/pets/intellien/`. Use this manifest shape with your own pet name and ID: `{"id":"intellien","displayName":"Intellien","description":"Experimental desk companion","spritesheetPath":"spritesheet.webp"}`. Back up an existing folder before replacing it. In ChatGPT desktop, go to Settings > Pets, select Refresh, then select the pet. Use `/pet` to show the overlay.
-4. On supported ChatGPT web accounts, upload the 1536 × 1872 PNG or WebP in Settings > Personalization > Pet. Local pets do not automatically sync to the web. See [ChatGPT Learn](https://learn.chatgpt.com/docs/pets).
+## Build a sprite sheet
 
-A local AI assistant can copy the same two files for you. Ask it to install the pet locally, back up any previous version, and leave every other pet unchanged. It does not need credentials or an installer with elevated privileges.
+Use transparent 192 × 208 PNG cells named `00-00.png`, `00-01.png`, and so on. See [the motion guide](MOTION.md) for the standard rows.
 
-## Contribute
+```bash
+python -m pip install Pillow
+python build_atlas.py frames rebuilt-v2.png --layout v2
+python -m unittest -v
+```
 
-Animation ideas, installation fixes, and pull requests are welcome. For a motion proposal, name the state, say what the user should read in the pose, and show a short before/after GIF at pet size. Only contribute assets you have permission to redistribute.
+The default `v1` layout produces a 1536 × 1872 atlas for the original local format. The `v2` layout requires rows 9–10 for the sixteen clockwise look poses, produces a 1536 × 2288 atlas, and includes `00-06.png` as the optional neutral cell when present. Build into a new file. See the release README for rebuilding the bundled atlas, editing the scene, and installing into supported Pets.
+
+## Licensing and contributions
+
+[MIT](LICENSE) covers the original toolkit code and documentation. The separately distributed model, textures, sprite sheets, animations and branded assets are covered by the [Artwork Terms](ARTWORK-TERMS.md): public noncommercial installation and editing only; no third-party commercial use or trademark license. IntelliArts' commercial use is subject to its separate authorization. Do not commit third-party assets or redistribute the release package; link to the official download.
+
+Animation ideas, installation fixes and pull requests are welcome. For motion changes, describe the state and include a small before/after preview you have permission to share.
